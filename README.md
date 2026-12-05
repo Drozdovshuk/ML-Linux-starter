@@ -6,7 +6,7 @@
 
 - Linux (проверено в Ubuntu 26.04 LTS под WSL 2)
 - Git >= 2.30
-- Python >= 3.11
+- Python >= 3.14 (согласно `requires-python` в `pyproject.toml`)
 - [uv](https://docs.astral.sh/uv/) (менеджер пакетов и окружений)
 
 ## Структура проекта
@@ -25,7 +25,7 @@
 uv sync --locked
 ```
 
-2. Подготовить CSV-файл датасета и проверить контрольную сумму SHA-256:
+2. Подготовить CSV-файл датасета и вывести его контрольную сумму SHA-256. Для проверки совпадения двух выгрузок сравните их суммы:
 
 ```bash
 uv run --locked python -m bc_lab.prepare_data
@@ -45,6 +45,8 @@ bash scripts/run.sh data/breast_cancer.csv -1 results/invalid || true
 ```
 
 ## Запуск из Windows (PowerShell + WSL 2)
+
+Запускайте команду из каталога репозитория в PowerShell. Сценарий удаляет прежнюю копию `~/breast-cancer-ml` в Ubuntu вместе с её локальными изменениями и результатами, затем клонирует тег `task1`. Перед повторным запуском сохраните нужные файлы в другом каталоге.
 
 ```powershell
 .\run-wsl.ps1
